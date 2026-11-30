@@ -14,13 +14,16 @@ import pytest
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy import text
 
+# Import all models so that Base.metadata includes all tables
+from app.models import session, goal, event
+
 from app.db import Base, engine, init_db
 from app.main import app
 
 TEST_API_KEY = "test-secret-key"
 
 
-@pytest.fixture(scope="session", autouse=True)
+@pytest.fixture(autouse=True)
 async def _setup_db():
     """Create all tables once for the test session."""
     await init_db()
