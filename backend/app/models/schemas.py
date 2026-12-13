@@ -4,7 +4,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, validator
 
 from .event import EventType
 
@@ -12,6 +12,15 @@ from .event import EventType
 class SessionCreate(BaseModel):
     name: str = Field(..., min_length=1, max_length=200)
     description: str | None = Field(None, max_length=2000)
+
+    @validator("name", pre=True)
+    def _validate_name_not_whitespace(cls, value: str) -> str:
+        """Reject session names that are only whitespace."""
+        if not value.strip():
+            raise ValueError("Session name must not be only whitespace")
+        return value
+
+    model_config = {"from_attributes": True}
 
 
 class SessionResponse(BaseModel):
