@@ -45,7 +45,7 @@ async def list_sessions(
 ) -> PaginatedSessions:
     """List sessions with pagination, most recent first.
 
-    Optional ``status_filter`` filter: "active", "archived", or "all" (default).
+    Optional ``status_filter`` filter: "active", "paused", "archived", "completed", or "all" (default).
     """
     # Allowed statuses: active, archived; "all" shows both.
     offset = (page - 1) * per_page
